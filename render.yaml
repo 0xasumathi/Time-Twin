@@ -1,0 +1,14 @@
+# Render Blueprint for Time Twin AI.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# The Python version comes from .python-version (3.13).
+# Render injects PORT, so gunicorn must bind to 0.0.0.0:$PORT.
+services:
+  - type: web
+    name: time-twin-ai
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn timetwin:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60 --access-logfile - --error-logfile -
+    healthCheckPath: /healthz
